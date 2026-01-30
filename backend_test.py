@@ -69,9 +69,10 @@ class FlowSyncTester:
         
         if success and "campus_id" in data:
             self.campus_id = data["campus_id"]
+            # Note: gate_ids might not be in response, we'll get them from gates endpoint
             self.gate_ids = data.get("gate_ids", [])
             self.log_test("Demo Data Initialization", True, 
-                         f"Campus ID: {self.campus_id}, Gates: {len(self.gate_ids)}")
+                         f"Campus ID: {self.campus_id}, Status: {data.get('status')}")
         else:
             self.log_test("Demo Data Initialization", False, 
                          f"Status: {status}, Data: {data}")
