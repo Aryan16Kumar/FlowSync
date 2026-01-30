@@ -108,8 +108,9 @@ class FlowSyncTester:
         }
         
         success, data, status = self.make_request("POST", "/campus", new_campus_data)
-        if success and "id" in data and "name" in data:
-            self.log_test("Create New Campus", True, f"Created campus: {data.get('name')}")
+        if success and ("id" in data or "_id" in data) and "name" in data:
+            campus_id = data.get("id") or data.get("_id")
+            self.log_test("Create New Campus", True, f"Created campus: {data.get('name')} (ID: {campus_id})")
         else:
             self.log_test("Create New Campus", False, f"Status: {status}, Data: {data}")
     
