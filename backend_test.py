@@ -125,7 +125,8 @@ class FlowSyncTester:
         
         if success and isinstance(data, list):
             if len(data) >= 4:  # Should have 4 default gates
-                self.gate_ids = [gate["id"] for gate in data]
+                # Handle both "id" and "_id" fields
+                self.gate_ids = [gate.get("id") or gate.get("_id") for gate in data]
                 gate_names = [gate["name"] for gate in data]
                 self.log_test("Get Campus Gates", True, 
                              f"Found {len(data)} gates: {', '.join(gate_names)}")
