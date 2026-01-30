@@ -359,14 +359,6 @@ Contributions welcome! Areas for improvement:
 
 ---
 
-## 📞 Support
-
-For issues or questions:
-- Create an issue on GitHub
-- Email: support@flowsync.ai
-- Documentation: docs.flowsync.ai
-
----
 
 <div align="center">
 
